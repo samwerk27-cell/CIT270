@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sidebar Test - Athar Restaurant &amp; Cafe</title>
+    <link rel="icon" type="image/png" href="wwwroot/images/athar-glyph.png" />
+    <link rel="stylesheet" href="wwwroot/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="wwwroot/css/site.css" />
+    <link rel="stylesheet" href="wwwroot/css/restaurant-theme.css" />
+    <link rel="stylesheet" href="wwwroot/css/menu-fab.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body class="with-sidebar">
+    <aside class="sidebar glass">
+        <div class="brand">
+            <a class="navbar-brand brand-mark" href="#">
+                <img src="wwwroot/images/athar-glyph.png" alt="Athar Restaurant &amp; Cafe logo" class="brand-logo" />
+                <span class="brand-text">
+                    <span class="brand-name">ATHAR</span>
+                    <span class="brand-tagline">IN URBAN SPACES</span>
+                </span>
+            </a>
+        </div>
+        <nav class="menu">
+            <ul class="nav flex-column">
+                <li class="nav-item"><a class="nav-link" href="#">Home</a></li>
+                <li class="nav-item"><a class="nav-link" href="#">About Us</a></li>
+                <li class="nav-item"><a class="nav-link" href="#">Contact Us</a></li>
+            </ul>
+            <div class="mt-2 cta">
+                <a class="nav-link" href="#">Explore the Concept</a>
+            </div>
+            <hr />
+            <ul class="nav flex-column">
+                <li class="nav-item"><a class="nav-link" href="#">Register</a></li>
+                <li class="nav-item"><a class="nav-link" href="#">Log in</a></li>
+                <li class="nav-item"><a class="nav-link" href="#">Urban Spaces</a></li>
+            </ul>
+        </nav>
+        <button class="btn btn-outline-light sidebar-close d-md-none" type="button" data-action="toggle-sidebar" aria-label="Close menu"></button>
+    </aside>
+    <div class="backdrop" data-action="toggle-sidebar"></div>
+    <div class="content">
+        <button class="menu-fab d-none d-md-inline-flex" type="button" data-action="toggle-sidebar" aria-label="Open menu"></button>
+        <header class="topbar d-md-none">
+            <button class="btn btn-outline-light" type="button" data-action="toggle-sidebar" aria-label="Open menu"></button>
+            <span class="ms-2 topbar-brand">Athar</span>
+        </header>
+        <main role="main" class="pb-5">
+            <div class="container-fluid px-4 py-5">
+                <h1>Sidebar Test Page</h1>
+                <p>Click the menu button (top-left on desktop, top-bar on mobile) to toggle the sidebar.</p>
+                <p>The sidebar should display:</p>
+                <ul>
+                    <li>ATHAR logo and branding</li>
+                    <li>Navigation links: Home, About Us, Contact Us</li>
+                    <li>"Explore the Concept" button</li>
+                    <li>Register, Log in, and Urban Spaces links</li>
+                </ul>
+            </div>
+        </main>
+        <footer class="border-top footer text-muted">
+            <div class="container-fluid px-4">
+                <div class="social-icons">
+                    <a href="https://www.instagram.com" target="_blank"><i class="fab fa-instagram"></i></a>
+                    <a href="https://www.facebook.com" target="_blank"><i class="fab fa-facebook"></i></a>
+                    <a href="https://www.twitter.com" target="_blank"><i class="fab fa-twitter"></i></a>
+                    <a href="https://wa.me/966557764601" target="_blank"><i class="fab fa-whatsapp"></i></a>
+                </div>
+                &copy; 2025 - Athar Restaurant &amp; Cafe - <a href="#">Privacy</a>
+            </div>
+        </footer>
+    </div>
+    <script src="wwwroot/lib/jquery/dist/jquery.min.js"></script>
+    <script src="wwwroot/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="wwwroot/js/site.js"></script>
+</body>
+</html>

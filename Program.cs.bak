@@ -1,0 +1,117 @@
+﻿using Microsoft.AspNetCore.Authentication.Cookies;
+using Microsoft.AspNetCore.Http;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Logging;
+using SpaceTransform.Data;
+using System.Text.RegularExpressions;
+using SpaceTransform.Services;
+
+var builder = WebApplication.CreateBuilder(args);
+
+builder.Services.AddRazorPages();\nbuilder.Services.AddScoped<SpaceTransform.Services.IAvailabilityService, SpaceTransform.Services.AvailabilityService>();
+
+builder.Services.AddSingleton<IEmailService>(sp =>
+{
+    var env = sp.GetRequiredService<IWebHostEnvironment>();
+    var templatePath = Path.Combine(env.ContentRootPath, "EmailTemplates", "BaseEmailTemplate.html");
+
+    return new EmailService(
+        email: "chrysalis.restaurant.ccafe@gmail.com",
+        password: "zgie wfxj ullo rnat",
+        smtpServer: "smtp.gmail.com",
+        smtpPort: 587,
+        templatePath: templatePath
+    );
+});
+
+builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme)
+    .AddCookie(options =>
+    {
+        options.LoginPath = "/Login";
+        options.LogoutPath = "/Logout";
+        options.SlidingExpiration = true;
+        options.ExpireTimeSpan = TimeSpan.FromDays(30);
+        options.Cookie.HttpOnly = true;
+        options.Cookie.SameSite = SameSiteMode.Lax;
+    });
+
+var configuredProvider = (builder.Configuration["Database:Provider"] ?? "Sqlite").Trim();
+var provider = configuredProvider.Equals("Postgres", StringComparison.OrdinalIgnoreCase) ? "Postgres" : "Sqlite";
+
+builder.Services.AddDbContext<SpaceTransform.Data.AppDbContext>(options =>
+{
+    if (provider == "Postgres")
+    {
+        var pgConn = builder.Configuration.GetConnectionString("Postgres") ?? string.Empty;
+        var looksValid = pgConn.Contains("Host=", StringComparison.OrdinalIgnoreCase) && pgConn.Contains("Database=", StringComparison.OrdinalIgnoreCase);
+        if (looksValid)
+        {
+            options.UseNpgsql(pgConn);
+        }
+        else
+        {
+            provider = "Sqlite";
+            var sqliteConn = builder.Configuration.GetConnectionString("Sqlite") ?? "Data Source=space.db";
+            var absoluteSqliteConn = NormalizeSqlitePath(sqliteConn, builder.Environment.ContentRootPath);
+            options.UseSqlite(absoluteSqliteConn);
+        }
+    }
+    else
+    {
+        var sqliteConn = builder.Configuration.GetConnectionString("Sqlite") ?? "Data Source=space.db";
+        var absoluteSqliteConn = NormalizeSqlitePath(sqliteConn, builder.Environment.ContentRootPath);
+        options.UseSqlite(absoluteSqliteConn);
+    }
+});
+
+var app = builder.Build();
+
+app.Logger.LogInformation("Database provider in use: {Provider}", provider);
+
+using (var scope = app.Services.CreateScope())
+{
+    var db = scope.ServiceProvider.GetRequiredService<SpaceTransform.Data.AppDbContext>();
+    var loggerFactory = scope.ServiceProvider.GetRequiredService<ILoggerFactory>();
+    var logger = loggerFactory.CreateLogger("DatabaseInitializer");
+    DatabaseInitializer.InitializeAsync(db, logger).GetAwaiter().GetResult();
+}
+
+if (!app.Environment.IsDevelopment())
+{
+    app.UseExceptionHandler("/Error");
+    app.UseHsts();
+}
+
+app.UseHttpsRedirection();
+app.UseStaticFiles();
+
+app.UseRouting();
+
+app.UseAuthentication();
+app.UseAuthorization();
+
+app.MapRazorPages();
+
+app.Run();
+
+static string NormalizeSqlitePath(string connectionString, string contentRoot)
+{
+    try
+    {
+        var match = Regex.Match(connectionString, @"Data Source\s*=\s*([^;]+)", RegexOptions.IgnoreCase);
+        if (match.Success)
+        {
+            var path = match.Groups[1].Value.Trim();
+            if (!System.IO.Path.IsPathRooted(path))
+            {
+                var full = System.IO.Path.Combine(contentRoot, path);
+                return Regex.Replace(connectionString, match.Groups[1].Value, full.Replace("\\", "/"));
+            }
+        }
+    }
+    catch
+    {
+    }
+
+    return connectionString;
+}

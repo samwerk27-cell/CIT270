@@ -1,0 +1,31 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.36414.22 d17.14
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SpaceTransform", "SpaceTransform.csproj", "{B99EAA16-617D-406B-B42B-B31C4B8EF17C}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SpaceTransform.Tests", "SpaceTransform.Tests\SpaceTransform.Tests.csproj", "{98C7FA37-75EE-4B25-9821-80E4E146F3FC}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{B99EAA16-617D-406B-B42B-B31C4B8EF17C}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{B99EAA16-617D-406B-B42B-B31C4B8EF17C}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{B99EAA16-617D-406B-B42B-B31C4B8EF17C}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{B99EAA16-617D-406B-B42B-B31C4B8EF17C}.Release|Any CPU.Build.0 = Release|Any CPU
+		{98C7FA37-75EE-4B25-9821-80E4E146F3FC}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{98C7FA37-75EE-4B25-9821-80E4E146F3FC}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{98C7FA37-75EE-4B25-9821-80E4E146F3FC}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{98C7FA37-75EE-4B25-9821-80E4E146F3FC}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {C61D3BC2-0C97-4839-96BF-35743D9E87FC}
+	EndGlobalSection
+EndGlobal
